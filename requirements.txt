@@ -2,4 +2,4 @@ scikit-learn
 joblib
 pytest
 ruff
-nmlflow
+mlflow
