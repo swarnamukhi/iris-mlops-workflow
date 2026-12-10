@@ -1,4 +1,7 @@
+from unittest.mock import MagicMock, patch
+
 import mlflow
+import numpy as np
 
 from src.predict import predict_species
 from src.train import train_model
@@ -18,3 +21,22 @@ def test_training_and_prediction(tmp_path):
 
     prediction = predict_species([[5.1, 3.5, 1.4, 0.2]], model_path=temp_model)
     assert prediction == ["setosa"]
+
+
+@patch("src.predict.mlflow.pyfunc.load_model")
+@patch("src.predict.mlflow.set_registry_uri")
+def test_unity_catalog_prediction(mock_set_uri, mock_load_model):
+    mock_model = MagicMock()
+    mock_model.predict.return_value = np.array([0, 2])
+    mock_load_model.return_value = mock_model
+
+    result = predict_species(
+        [[5.1, 3.5, 1.4, 0.2], [6.9, 3.1, 5.4, 2.1]],
+        model_uri="models:/workspace.default.iris_classifier@champion",
+    )
+
+    mock_set_uri.assert_called_once_with("databricks-uc")
+    mock_load_model.assert_called_once_with(
+        "models:/workspace.default.iris_classifier@champion"
+    )
+    assert result == ["setosa", "virginica"]
