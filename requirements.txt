@@ -1,5 +1,8 @@
-scikit-learn
+scikit-learn==1.9.1
 joblib
 pytest
 ruff
 mlflow
+fastapi
+uvicorn
+pandas
