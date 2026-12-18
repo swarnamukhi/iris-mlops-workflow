@@ -1,8 +1,9 @@
-from contextlib import asynccontextmanager
 import os
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
 import joblib
 import pandas as pd
+from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
