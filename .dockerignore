@@ -8,4 +8,4 @@ mlflow.db
 tests/
 .gitignore
 **/__pycache__/
-**/*.pyc
+**/*.pycgha-creds-*.json
