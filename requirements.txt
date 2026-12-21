@@ -2,7 +2,7 @@ scikit-learn==1.9.1
 joblib
 pytest
 ruff
-mlflow
+mlflow[databricks]
 fastapi
 uvicorn
 pandas
