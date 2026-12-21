@@ -54,10 +54,10 @@ jobs:
           docker build -t "${IMAGE_URI}" .
           docker push "${IMAGE_URI}"
 
-      - - name: Deploy to Cloud Run
-          id: deploy
-          uses: google-github-actions/deploy-cloudrun@v3
-          with:
+      - name: Deploy to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v3
+        with:
           service: ${{ env.SERVICE }}
           region: ${{ env.REGION }}
           image: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.SERVICE }}:${{ github.event.workflow_run.head_sha }}
